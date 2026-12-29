@@ -1,0 +1,5 @@
+/* Admin order action icon for Digitrix Woo WhatsApp Alerts. */
+.widefat .column-wc_actions a.dwwa-whatsapp::after {
+	font-family: Dashicons, sans-serif;
+}
+#dwwa-whatsapp-box .button { width: 100%; text-align: center; }
