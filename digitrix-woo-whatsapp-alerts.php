@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Woo WhatsApp Order Alerts — Digitrix
  * Plugin URI:        https://digitrix.net
- * Description:       Send WooCommerce order alerts on WhatsApp with one tap using free wa.me links. No paid API required: links open WhatsApp with the message prefilled for the store owner or the customer.
+ * Description:       One-tap WooCommerce order alerts on WhatsApp using free wa.me links. No paid API required.
  * Version:           1.0.0
  * Author:            Digitrix
  * Author URI:        https://digitrix.net

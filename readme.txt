@@ -1,8 +1,8 @@
 === Woo WhatsApp Order Alerts — Digitrix ===
-Contributors: digitrix
+Contributors: digitrixplugins
 Tags: woocommerce, whatsapp, order notifications, wa.me, order alerts
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -22,6 +22,10 @@ Woo WhatsApp Order Alerts — Digitrix helps a store owner react to orders fast,
 * **Honest by design:** wa.me links open WhatsApp with the message filled in. Nothing is sent automatically — a person always presses send. That is why the plugin is completely free to use.
 
 Alert buttons require the `edit_shop_orders` or `manage_woocommerce` capability.
+
+== Privacy and external services ==
+
+This plugin does not contact any external service by itself, sends no data anywhere, and contains no tracking. Its buttons are plain https://wa.me/ links: when a user clicks one, their browser opens WhatsApp (a service of Meta) with a prefilled message containing the order or product details shown in the template, and the user presses send themselves. Nothing is sent automatically. Please review the WhatsApp privacy policy for how WhatsApp handles messages. The plugin stores only its settings.
 
 == Installation ==
 
