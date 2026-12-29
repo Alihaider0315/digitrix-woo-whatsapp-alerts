@@ -31,6 +31,64 @@ class DWWA_Messages {
 	}
 
 	/**
+	 * Normalise a customer phone number to full international format.
+	 *
+	 * Customers often enter a local number at checkout (for example a
+	 * Pakistani "0300 1234567" with no country code), which wa.me cannot
+	 * use. When the number is not already international, the calling code
+	 * for the order's billing country is added and any trunk "0" removed.
+	 * Numbers already in international format ("+92...", "0092..." or
+	 * starting with the billing country's calling code) are kept intact.
+	 *
+	 * @param string $phone   Raw customer phone number.
+	 * @param string $country Billing country code (for example "PK").
+	 * @return string Digits-only international number, or empty if unusable.
+	 */
+	public static function normalize_customer_phone( $phone, $country = '' ) {
+		$raw    = trim( (string) $phone );
+		$digits = self::normalize_phone( $raw );
+		if ( '' === $digits ) {
+			return '';
+		}
+
+		// Already international: "+92..." or "0092...".
+		if ( 0 === strpos( $raw, '+' ) ) {
+			return $digits;
+		}
+		if ( 0 === strpos( $digits, '00' ) ) {
+			return substr( $digits, 2 );
+		}
+
+		$calling_code = '';
+		if ( function_exists( 'WC' ) && WC() && isset( WC()->countries ) ) {
+			if ( '' === (string) $country ) {
+				$country = WC()->countries->get_base_country();
+			}
+			$code = WC()->countries->get_country_calling_code( $country );
+			if ( is_array( $code ) ) {
+				$code = reset( $code );
+			}
+			$calling_code = self::normalize_phone( (string) $code );
+		}
+		if ( '' === $calling_code ) {
+			return $digits;
+		}
+
+		// Local format with trunk zero: "0300..." -> calling code + "300...".
+		if ( 0 === strpos( $digits, '0' ) ) {
+			return $calling_code . ltrim( $digits, '0' );
+		}
+
+		// Already starts with the billing country's calling code.
+		if ( 0 === strpos( $digits, $calling_code ) ) {
+			return $digits;
+		}
+
+		// Bare national number with no trunk zero or country code.
+		return $calling_code . $digits;
+	}
+
+	/**
 	 * Build a wa.me link for a phone number and a prefilled message.
 	 *
 	 * @param string $phone   Raw phone number (normalised internally).
@@ -45,7 +103,7 @@ class DWWA_Messages {
 
 		$url = 'https://wa.me/' . $digits;
 		if ( '' !== (string) $message ) {
-			$url .= '?text=' . rawurlencode( (string) $message );
+			$url .= '?text=' . rawurlencode( html_entity_decode( wp_strip_all_tags( (string) $message ), ENT_QUOTES, 'UTF-8' ) );
 		}
 		return $url;
 	}
@@ -98,7 +156,7 @@ class DWWA_Messages {
 	public static function build_order_message( $template, $order ) {
 		$replacements = array(
 			'{order_id}'  => (string) $order->get_order_number(),
-			'{total}'     => wp_strip_all_tags( $order->get_formatted_order_total() ),
+			'{total}'     => html_entity_decode( wp_strip_all_tags( $order->get_formatted_order_total() ), ENT_QUOTES, 'UTF-8' ),
 			'{customer}'  => self::get_customer_name( $order ),
 			'{items}'     => self::get_items_summary( $order ),
 			'{site_name}' => get_bloginfo( 'name' ),
@@ -151,8 +209,11 @@ class DWWA_Messages {
 	 * @return string wa.me URL, or an empty string when the customer has no usable phone.
 	 */
 	public static function get_customer_link( $order ) {
-		$phone = (string) $order->get_billing_phone();
-		if ( '' === self::normalize_phone( $phone ) ) {
+		$phone = self::normalize_customer_phone(
+			(string) $order->get_billing_phone(),
+			(string) $order->get_billing_country()
+		);
+		if ( '' === $phone ) {
 			return '';
 		}
 		$template = (string) DWWA_Settings::get( 'template_customer', '' );

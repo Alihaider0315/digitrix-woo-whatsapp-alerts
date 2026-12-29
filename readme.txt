@@ -47,7 +47,7 @@ Automatic sending needs the official WhatsApp Business (Cloud) API, which requir
 
 = What phone number format should I use? =
 
-Full international format with digits only: country code followed by the number, with no `+`, spaces or dashes. Example: `923001234567` for a Pakistani number, `14155552671` for a US number. The plugin strips spaces, `+` and `-` from numbers for you, but a country code is always required.
+For the store owner number, use full international format with digits only: country code followed by the number, with no `+`, spaces or dashes. Example: `923001234567` for a Pakistani number, `14155552671` for a US number. The plugin strips spaces, `+` and `-` from numbers for you. Customer numbers are handled automatically: if a customer enters a local number at checkout (for example `0300 1234567`), the plugin adds the calling code for the order's billing country so the WhatsApp link still works; numbers already in international format are left unchanged.
 
 = Why is there no button on an order? =
 
