@@ -96,7 +96,7 @@ class DWWA_Admin {
 
 		$actions['dwwa_whatsapp_alert'] = array(
 			'url'    => $url,
-			'name'   => __( 'Send WhatsApp Alert', 'digitrix-woo-whatsapp-alerts' ),
+			'name'   => __( 'Send WhatsApp Alert', 'digitrix-whatsapp-order-alerts' ),
 			'action' => 'dwwa-whatsapp',
 			'target' => '_blank',
 		);
@@ -116,7 +116,7 @@ class DWWA_Admin {
 
 		add_meta_box(
 			'dwwa-whatsapp-box',
-			__( 'WhatsApp Alerts — Digitrix', 'digitrix-woo-whatsapp-alerts' ),
+			__( 'WhatsApp Alerts — Digitrix', 'digitrix-whatsapp-order-alerts' ),
 			array( $this, 'render_meta_box' ),
 			$screen,
 			'side',
@@ -144,12 +144,12 @@ class DWWA_Admin {
 		}
 
 		if ( ! $order instanceof WC_Order ) {
-			echo '<p>' . esc_html__( 'Save the order first to use WhatsApp alerts.', 'digitrix-woo-whatsapp-alerts' ) . '</p>';
+			echo '<p>' . esc_html__( 'Save the order first to use WhatsApp alerts.', 'digitrix-whatsapp-order-alerts' ) . '</p>';
 			return;
 		}
 
 		if ( ! $this->can_use() ) {
-			echo '<p>' . esc_html__( 'You do not have permission to send WhatsApp alerts for this order.', 'digitrix-woo-whatsapp-alerts' ) . '</p>';
+			echo '<p>' . esc_html__( 'You do not have permission to send WhatsApp alerts for this order.', 'digitrix-whatsapp-order-alerts' ) . '</p>';
 			return;
 		}
 
@@ -163,7 +163,7 @@ class DWWA_Admin {
 				?>
 				<p>
 					<a class="button button-primary" target="_blank" rel="noopener" href="<?php echo esc_url( $owner_url ); ?>">
-						<?php echo esc_html__( 'Send WhatsApp Alert', 'digitrix-woo-whatsapp-alerts' ); ?>
+						<?php echo esc_html__( 'Send WhatsApp Alert', 'digitrix-whatsapp-order-alerts' ); ?>
 					</a>
 				</p>
 				<?php
@@ -176,7 +176,7 @@ class DWWA_Admin {
 			?>
 			<p>
 				<a class="button" target="_blank" rel="noopener" href="<?php echo esc_url( $customer_url ); ?>">
-					<?php echo esc_html__( 'Message Customer on WhatsApp', 'digitrix-woo-whatsapp-alerts' ); ?>
+					<?php echo esc_html__( 'Message Customer on WhatsApp', 'digitrix-whatsapp-order-alerts' ); ?>
 				</a>
 			</p>
 			<?php
@@ -185,14 +185,14 @@ class DWWA_Admin {
 		if ( ! $shown ) {
 			?>
 			<p class="description">
-				<?php echo esc_html__( 'No WhatsApp button is available for this order yet. Set the store owner number under WooCommerce → WhatsApp Alerts, enable the alert for this order status, or add a customer billing phone.', 'digitrix-woo-whatsapp-alerts' ); ?>
+				<?php echo esc_html__( 'No WhatsApp button is available for this order yet. Set the store owner number under WooCommerce → WhatsApp Alerts, enable the alert for this order status, or add a customer billing phone.', 'digitrix-whatsapp-order-alerts' ); ?>
 			</p>
 			<?php
 			return;
 		}
 		?>
 		<p class="description">
-			<?php echo esc_html__( 'Buttons open WhatsApp with the message filled in — press send there to deliver it. Nothing is sent automatically.', 'digitrix-woo-whatsapp-alerts' ); ?>
+			<?php echo esc_html__( 'Buttons open WhatsApp with the message filled in — press send there to deliver it. Nothing is sent automatically.', 'digitrix-whatsapp-order-alerts' ); ?>
 		</p>
 		<?php
 	}

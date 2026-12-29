@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Woo WhatsApp Order Alerts — Digitrix
+ * Plugin Name:       Digitrix WhatsApp Order Alerts
  * Plugin URI:        https://digitrix.net
  * Description:       One-tap WooCommerce order alerts on WhatsApp using free wa.me links. No paid API required.
  * Version:           1.0.0
@@ -8,7 +8,7 @@
  * Author URI:        https://digitrix.net
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       digitrix-woo-whatsapp-alerts
+ * Text Domain:       digitrix-whatsapp-order-alerts
  * Domain Path:       /languages
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -49,7 +49,7 @@ function dwwa_woocommerce_missing_notice() {
 	<div class="notice notice-warning">
 		<p>
 			<?php
-			echo esc_html__( 'Woo WhatsApp Order Alerts — Digitrix requires WooCommerce to be installed and active. The WhatsApp features are disabled until WooCommerce is active.', 'digitrix-woo-whatsapp-alerts' );
+			echo esc_html__( 'Digitrix WhatsApp Order Alerts requires WooCommerce to be installed and active. The WhatsApp features are disabled until WooCommerce is active.', 'digitrix-whatsapp-order-alerts' );
 			?>
 		</p>
 	</div>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall cleanup for Woo WhatsApp Order Alerts — Digitrix.
+ * Uninstall cleanup for Digitrix WhatsApp Order Alerts.
  *
  * Removes the plugin settings option. The plugin stores nothing else:
  * no order meta, no tables and no scheduled events are created.

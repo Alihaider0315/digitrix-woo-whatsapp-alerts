@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings for Woo WhatsApp Order Alerts — Digitrix.
+ * Settings for Digitrix WhatsApp Order Alerts.
  *
  * @package DigitrixWooWhatsAppAlerts
  */
@@ -59,13 +59,13 @@ class DWWA_Settings {
 			'enable_new'         => 1,
 			'enable_completed'   => 0,
 			'enable_cancelled'   => 0,
-			'template_new'       => __( 'New order #{order_id} on {site_name}. Total: {total}. Customer: {customer}. Items: {items}', 'digitrix-woo-whatsapp-alerts' ),
-			'template_completed' => __( 'Order #{order_id} on {site_name} is now completed. Total: {total}. Thank you, {customer}!', 'digitrix-woo-whatsapp-alerts' ),
-			'template_cancelled' => __( 'Order #{order_id} on {site_name} was cancelled. Total: {total}. Customer: {customer}.', 'digitrix-woo-whatsapp-alerts' ),
-			'template_customer'  => __( 'Hello {customer}, this is {site_name} about your order #{order_id} (total: {total}). Items: {items}', 'digitrix-woo-whatsapp-alerts' ),
-			'template_product'   => __( 'Hello {site_name}, I would like to order: {product}', 'digitrix-woo-whatsapp-alerts' ),
+			'template_new'       => __( 'New order #{order_id} on {site_name}. Total: {total}. Customer: {customer}. Items: {items}', 'digitrix-whatsapp-order-alerts' ),
+			'template_completed' => __( 'Order #{order_id} on {site_name} is now completed. Total: {total}. Thank you, {customer}!', 'digitrix-whatsapp-order-alerts' ),
+			'template_cancelled' => __( 'Order #{order_id} on {site_name} was cancelled. Total: {total}. Customer: {customer}.', 'digitrix-whatsapp-order-alerts' ),
+			'template_customer'  => __( 'Hello {customer}, this is {site_name} about your order #{order_id} (total: {total}). Items: {items}', 'digitrix-whatsapp-order-alerts' ),
+			'template_product'   => __( 'Hello {site_name}, I would like to order: {product}', 'digitrix-whatsapp-order-alerts' ),
 			'show_product_button' => 0,
-			'product_button_text' => __( 'Order on WhatsApp', 'digitrix-woo-whatsapp-alerts' ),
+			'product_button_text' => __( 'Order on WhatsApp', 'digitrix-whatsapp-order-alerts' ),
 		);
 	}
 
@@ -103,8 +103,8 @@ class DWWA_Settings {
 	public function register_menu() {
 		add_submenu_page(
 			'woocommerce',
-			__( 'WhatsApp Alerts', 'digitrix-woo-whatsapp-alerts' ),
-			__( 'WhatsApp Alerts', 'digitrix-woo-whatsapp-alerts' ),
+			__( 'WhatsApp Alerts', 'digitrix-whatsapp-order-alerts' ),
+			__( 'WhatsApp Alerts', 'digitrix-whatsapp-order-alerts' ),
 			'manage_woocommerce',
 			'dwwa-settings',
 			array( $this, 'render_page' )
@@ -129,30 +129,30 @@ class DWWA_Settings {
 
 		add_settings_section(
 			'dwwa_main_section',
-			__( 'Store owner alerts', 'digitrix-woo-whatsapp-alerts' ),
+			__( 'Store owner alerts', 'digitrix-whatsapp-order-alerts' ),
 			array( $this, 'render_section_intro' ),
 			'dwwa-settings'
 		);
 
-		add_settings_field( 'owner_number', __( 'Store owner WhatsApp number', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_owner_number' ), 'dwwa-settings', 'dwwa_main_section' );
-		add_settings_field( 'enable_new', __( 'New order alert', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_enable_new' ), 'dwwa-settings', 'dwwa_main_section' );
-		add_settings_field( 'enable_completed', __( 'Order completed alert', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_enable_completed' ), 'dwwa-settings', 'dwwa_main_section' );
-		add_settings_field( 'enable_cancelled', __( 'Order cancelled alert', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_enable_cancelled' ), 'dwwa-settings', 'dwwa_main_section' );
-		add_settings_field( 'template_new', __( 'New order message', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_template_new' ), 'dwwa-settings', 'dwwa_main_section' );
-		add_settings_field( 'template_completed', __( 'Completed order message', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_template_completed' ), 'dwwa-settings', 'dwwa_main_section' );
-		add_settings_field( 'template_cancelled', __( 'Cancelled order message', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_template_cancelled' ), 'dwwa-settings', 'dwwa_main_section' );
-		add_settings_field( 'template_customer', __( 'Customer message', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_template_customer' ), 'dwwa-settings', 'dwwa_main_section' );
+		add_settings_field( 'owner_number', __( 'Store owner WhatsApp number', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_owner_number' ), 'dwwa-settings', 'dwwa_main_section' );
+		add_settings_field( 'enable_new', __( 'New order alert', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_enable_new' ), 'dwwa-settings', 'dwwa_main_section' );
+		add_settings_field( 'enable_completed', __( 'Order completed alert', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_enable_completed' ), 'dwwa-settings', 'dwwa_main_section' );
+		add_settings_field( 'enable_cancelled', __( 'Order cancelled alert', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_enable_cancelled' ), 'dwwa-settings', 'dwwa_main_section' );
+		add_settings_field( 'template_new', __( 'New order message', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_template_new' ), 'dwwa-settings', 'dwwa_main_section' );
+		add_settings_field( 'template_completed', __( 'Completed order message', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_template_completed' ), 'dwwa-settings', 'dwwa_main_section' );
+		add_settings_field( 'template_cancelled', __( 'Cancelled order message', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_template_cancelled' ), 'dwwa-settings', 'dwwa_main_section' );
+		add_settings_field( 'template_customer', __( 'Customer message', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_template_customer' ), 'dwwa-settings', 'dwwa_main_section' );
 
 		add_settings_section(
 			'dwwa_product_section',
-			__( 'Order on WhatsApp button (product page)', 'digitrix-woo-whatsapp-alerts' ),
+			__( 'Order on WhatsApp button (product page)', 'digitrix-whatsapp-order-alerts' ),
 			'__return_false',
 			'dwwa-settings'
 		);
 
-		add_settings_field( 'show_product_button', __( 'Show button on product pages', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_show_product_button' ), 'dwwa-settings', 'dwwa_product_section' );
-		add_settings_field( 'product_button_text', __( 'Button text', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_product_button_text' ), 'dwwa-settings', 'dwwa_product_section' );
-		add_settings_field( 'template_product', __( 'Product message', 'digitrix-woo-whatsapp-alerts' ), array( $this, 'field_template_product' ), 'dwwa-settings', 'dwwa_product_section' );
+		add_settings_field( 'show_product_button', __( 'Show button on product pages', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_show_product_button' ), 'dwwa-settings', 'dwwa_product_section' );
+		add_settings_field( 'product_button_text', __( 'Button text', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_product_button_text' ), 'dwwa-settings', 'dwwa_product_section' );
+		add_settings_field( 'template_product', __( 'Product message', 'digitrix-whatsapp-order-alerts' ), array( $this, 'field_template_product' ), 'dwwa-settings', 'dwwa_product_section' );
 	}
 
 	/**
@@ -161,8 +161,8 @@ class DWWA_Settings {
 	 * @return void
 	 */
 	public function render_section_intro() {
-		echo '<p>' . esc_html__( 'Alerts use free wa.me links: clicking an alert button opens WhatsApp with the message already filled in — you press send. Nothing is sent automatically and no paid API is needed.', 'digitrix-woo-whatsapp-alerts' ) . '</p>';
-		echo '<p>' . esc_html__( 'Placeholders you can use in messages: {order_id} {total} {customer} {items} {site_name} — and {product} in the product message.', 'digitrix-woo-whatsapp-alerts' ) . '</p>';
+		echo '<p>' . esc_html__( 'Alerts use free wa.me links: clicking an alert button opens WhatsApp with the message already filled in — you press send. Nothing is sent automatically and no paid API is needed.', 'digitrix-whatsapp-order-alerts' ) . '</p>';
+		echo '<p>' . esc_html__( 'Placeholders you can use in messages: {order_id} {total} {customer} {items} {site_name} — and {product} in the product message.', 'digitrix-whatsapp-order-alerts' ) . '</p>';
 	}
 
 	/**
@@ -236,7 +236,7 @@ class DWWA_Settings {
 			'<p class="description">%3$s</p>',
 			esc_attr( self::OPTION_KEY ),
 			esc_attr( (string) self::get( 'owner_number', '' ) ),
-			esc_html__( 'Full international format, digits only (country code + number, no + or spaces). Example: 923001234567.', 'digitrix-woo-whatsapp-alerts' )
+			esc_html__( 'Full international format, digits only (country code + number, no + or spaces). Example: 923001234567.', 'digitrix-whatsapp-order-alerts' )
 		);
 	}
 
@@ -246,7 +246,7 @@ class DWWA_Settings {
 	 * @return void
 	 */
 	public function field_enable_new() {
-		$this->render_checkbox( 'enable_new', __( 'Show a WhatsApp alert button for new orders', 'digitrix-woo-whatsapp-alerts' ) );
+		$this->render_checkbox( 'enable_new', __( 'Show a WhatsApp alert button for new orders', 'digitrix-whatsapp-order-alerts' ) );
 	}
 
 	/**
@@ -255,7 +255,7 @@ class DWWA_Settings {
 	 * @return void
 	 */
 	public function field_enable_completed() {
-		$this->render_checkbox( 'enable_completed', __( 'Show a WhatsApp alert button when an order is completed', 'digitrix-woo-whatsapp-alerts' ) );
+		$this->render_checkbox( 'enable_completed', __( 'Show a WhatsApp alert button when an order is completed', 'digitrix-whatsapp-order-alerts' ) );
 	}
 
 	/**
@@ -264,7 +264,7 @@ class DWWA_Settings {
 	 * @return void
 	 */
 	public function field_enable_cancelled() {
-		$this->render_checkbox( 'enable_cancelled', __( 'Show a WhatsApp alert button when an order is cancelled', 'digitrix-woo-whatsapp-alerts' ) );
+		$this->render_checkbox( 'enable_cancelled', __( 'Show a WhatsApp alert button when an order is cancelled', 'digitrix-whatsapp-order-alerts' ) );
 	}
 
 	/**
@@ -309,7 +309,7 @@ class DWWA_Settings {
 	 * @return void
 	 */
 	public function field_show_product_button() {
-		$this->render_checkbox( 'show_product_button', __( 'Show an "Order on WhatsApp" button under the Add to Cart button (off by default)', 'digitrix-woo-whatsapp-alerts' ) );
+		$this->render_checkbox( 'show_product_button', __( 'Show an "Order on WhatsApp" button under the Add to Cart button (off by default)', 'digitrix-whatsapp-order-alerts' ) );
 	}
 
 	/**
@@ -341,11 +341,11 @@ class DWWA_Settings {
 	 */
 	public function render_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'digitrix-woo-whatsapp-alerts' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'digitrix-whatsapp-order-alerts' ) );
 		}
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__( 'WhatsApp Alerts — Settings', 'digitrix-woo-whatsapp-alerts' ); ?></h1>
+			<h1><?php echo esc_html__( 'WhatsApp Alerts — Settings', 'digitrix-whatsapp-order-alerts' ); ?></h1>
 			<form method="post" action="options.php">
 				<?php
 				settings_fields( 'dwwa_settings_group' );

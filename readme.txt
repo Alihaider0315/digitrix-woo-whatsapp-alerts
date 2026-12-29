@@ -1,4 +1,4 @@
-=== Woo WhatsApp Order Alerts — Digitrix ===
+=== Digitrix WhatsApp Order Alerts ===
 Contributors: digitrixplugins
 Tags: woocommerce, whatsapp, order notifications, wa.me, order alerts
 Requires at least: 6.0
@@ -12,7 +12,7 @@ One-tap WooCommerce order alerts on WhatsApp using free wa.me links. No paid API
 
 == Description ==
 
-Woo WhatsApp Order Alerts — Digitrix helps a store owner react to orders fast, using the WhatsApp app they already have:
+Digitrix WhatsApp Order Alerts helps a store owner react to orders fast, using the WhatsApp app they already have:
 
 * **Send WhatsApp Alert** button on the orders list and in a meta box on each order screen. It opens WhatsApp (via a free wa.me link) with a prefilled message about the order, addressed to the store owner's own WhatsApp number — one tap, then press send.
 * **Separate toggles and message templates** for new orders, completed orders and cancelled orders, so you only see the alerts you want.
@@ -29,7 +29,7 @@ This plugin does not contact any external service by itself, sends no data anywh
 
 == Installation ==
 
-1. Upload the `digitrix-woo-whatsapp-alerts` folder to `/wp-content/plugins/`, or install the plugin through the WordPress plugins screen.
+1. Upload the `digitrix-whatsapp-order-alerts` folder to `/wp-content/plugins/`, or install the plugin through the WordPress plugins screen.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must be installed and active.
 3. Go to **WooCommerce → WhatsApp Alerts** and enter the store owner's WhatsApp number in full international format (digits only, e.g. `923001234567`).
 4. Enable the order events you want and edit the message templates if you like.

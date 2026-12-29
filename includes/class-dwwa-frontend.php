@@ -88,7 +88,7 @@ class DWWA_Frontend {
 
 		$text = (string) DWWA_Settings::get( 'product_button_text', '' );
 		if ( '' === $text ) {
-			$text = __( 'Order on WhatsApp', 'digitrix-woo-whatsapp-alerts' );
+			$text = __( 'Order on WhatsApp', 'digitrix-whatsapp-order-alerts' );
 		}
 		?>
 		<p class="dwwa-order-on-whatsapp">
